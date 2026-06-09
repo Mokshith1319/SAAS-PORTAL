@@ -13,8 +13,8 @@ const ManagerDashboard = () => {
       try {
         const config = { headers: { Authorization: `Bearer ${token}` } };
         const [teamRes, usageRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/manager/team', config),
-          axios.get('http://localhost:5000/api/manager/usage', config)
+          axios.get('/api/manager/team', config),
+          axios.get('/api/manager/usage', config)
         ]);
         setTeam(teamRes.data);
         setUsage(usageRes.data);

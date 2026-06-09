@@ -14,7 +14,7 @@ const PlansManage = () => {
   const fetchPlans = async () => {
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const res = await axios.get('http://localhost:5000/api/admin/plans', config);
+      const res = await axios.get('/api/admin/plans', config);
       setPlans(res.data);
     } catch (error) {
       console.error(error);
@@ -26,7 +26,7 @@ const PlansManage = () => {
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const payload = { ...formData, features: formData.features.split(',').map(f => f.trim()) };
-      await axios.post('http://localhost:5000/api/admin/plans', payload, config);
+      await axios.post('/api/admin/plans', payload, config);
       setFormData({ name: '', price: '', billingCycle: 'monthly', features: '' });
       fetchPlans();
     } catch (error) {
@@ -37,7 +37,7 @@ const PlansManage = () => {
   const handleDelete = async (id) => {
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.delete(`http://localhost:5000/api/admin/plans/${id}`, config);
+      await axios.delete(`/api/admin/plans/${id}`, config);
       fetchPlans();
     } catch (error) {
       alert('Error deleting plan');

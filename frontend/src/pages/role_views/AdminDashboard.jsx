@@ -13,8 +13,8 @@ const AdminDashboard = () => {
       try {
         const config = { headers: { Authorization: `Bearer ${token}` } };
         const [usersRes, revRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/admin/users', config),
-          axios.get('http://localhost:5000/api/admin/revenue', config)
+          axios.get('/api/admin/users', config),
+          axios.get('/api/admin/revenue', config)
         ]);
         setUsers(usersRes.data);
         setRevenue(revRes.data);

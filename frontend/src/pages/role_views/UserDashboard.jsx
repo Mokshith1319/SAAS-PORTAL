@@ -13,9 +13,9 @@ const UserDashboard = () => {
       try {
         const config = { headers: { Authorization: `Bearer ${token}` } };
         const [subRes, histRes, plansRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/user/plan', config),
-          axios.get('http://localhost:5000/api/user/history', config),
-          axios.get('http://localhost:5000/api/plans')
+          axios.get('/api/user/plan', config),
+          axios.get('/api/user/history', config),
+          axios.get('/api/plans')
         ]);
         setSubscription(subRes.data);
         setHistory(histRes.data);
@@ -30,10 +30,10 @@ const UserDashboard = () => {
   const handleUpgrade = async (planId) => {
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const res = await axios.post('http://localhost:5000/api/user/upgrade', { planId }, config);
+      const res = await axios.post('/api/user/upgrade', { planId }, config);
       setSubscription(res.data);
       // Refresh history
-      const histRes = await axios.get('http://localhost:5000/api/user/history', config);
+      const histRes = await axios.get('/api/user/history', config);
       setHistory(histRes.data);
       alert('Plan upgraded successfully!');
     } catch (error) {
@@ -44,7 +44,7 @@ const UserDashboard = () => {
   const handleDownloadInvoice = async (invoiceId) => {
     try {
       const config = { headers: { Authorization: `Bearer ${token}` }, responseType: 'blob' };
-      const res = await axios.get(`http://localhost:5000/api/user/invoice/${invoiceId}/download`, config);
+      const res = await axios.get(`/api/user/invoice/${invoiceId}/download`, config);
       const url = window.URL.createObjectURL(new Blob([res.data]));
       const link = document.createElement('a');
       link.href = url;
